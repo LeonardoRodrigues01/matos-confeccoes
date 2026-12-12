@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matos Confecções | Cama, Mesa e Banho</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="aviso-cesta" class="aviso-cesta">✓ Peça adicionada à sua cesta</div>
+
+  <div class="barra-topo-aviso">
+    Conforto e elegância para o seu lar • Atendimento personalizado via WhatsApp
+  </div>
+
+  <header>
+    <div class="header-conteudo">
+      <div></div>
+
+      <div class="marca-loja">
+        <h1>Matos Confecções</h1>
+        <p>Cama • Mesa • Banho</p>
+      </div>
+
+      <div class="acoes-header">
+        <div id="area-usuario-topo">
+          <button class="btn-icone-header" id="btn-abrir-login" title="Entrar ou Cadastrar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </button>
+        </div>
+
+        <button class="btn-icone-header" id="btn-meus-pedidos" title="Acompanhar Pedidos">
+          📦 Meus Pedidos
+        </button>
+
+        <button class="btn-icone-header" id="btn-abrir-cesta" title="Abrir Cesta">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 11l4-7"></path>
+            <path d="M19 11l-4-7"></path>
+            <path d="M2 11h20"></path>
+            <path d="M3.5 11l1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.6-7.4"></path>
+            <path d="M9 11l1 9"></path>
+            <path d="M15 11l-1 9"></path>
+          </svg>
+          <span class="badge-cesta" id="qtd-cesta">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="banner-hero">
+    <h2>Coleção Casa &amp; Conforto</h2>
+    <p>Tecidos macios, acabamento impecável e qualidade pensada para cada detalhe do seu dia a dia.</p>
+  </section>
+
+  <main class="container">
+    <div class="filtros" id="barra-filtros">
+      <button class="btn-filtro ativo" data-categoria="Todos">Todos os Produtos</button>
+      <button class="btn-filtro" data-categoria="Cama">Cama</button>
+      <button class="btn-filtro" data-categoria="Mesa">Mesa</button>
+      <button class="btn-filtro" data-categoria="Banho">Banho</button>
+    </div>
+
+    <div id="lista-produtos" class="produtos-grid">Carregando coleção...</div>
+  </main>
+
+  <!-- GAVETA LATERAL DA CESTA -->
+  <div class="fundo-cesta-drawer" id="drawer-cesta">
+    <aside class="carrinho">
+      <div class="topo-drawer">
+        <h2>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 11l4-7"></path>
+            <path d="M19 11l-4-7"></path>
+            <path d="M2 11h20"></path>
+            <path d="M3.5 11l1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.6-7.4"></path>
+            <path d="M9 11l1 9"></path>
+            <path d="M15 11l-1 9"></path>
+          </svg>
+          Sua Cesta
+        </h2>
+        <button class="btn-fechar-drawer" id="btn-fechar-cesta" title="Fechar">&times;</button>
+      </div>
+
+      <ul id="lista-cesta">
+        <li>Sua cesta está vazia.</li>
+      </ul>
+
+      <div class="rodape-drawer">
+        <p style="font-size: 16px; margin-bottom: 8px; display: flex; justify-content: space-between;">
+          <span>Total do pedido:</span>
+          <strong>R$ <span id="valor-total">0.00</span></strong>
+        </p>
+        <p id="status-cliente-cesta" style="font-size: 12px; color: #7a7067; margin-bottom: 12px;">
+          Faça login para finalizar o pedido.
+        </p>
+        <button class="btn-finalizar" id="btn-finalizar">Finalizar Compra</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MODAL DE CONTA (LOGIN / CADASTRO / SENHA) -->
+  <div class="modal-fundo" id="modal-conta">
+    <div class="modal-box">
+      <span class="fechar-modal" id="fechar-modal">&times;</span>
+
+      <div id="form-login">
+        <h3>Bem-vindo de volta</h3>
+        <input type="email" id="login-email" placeholder="Seu E-mail" autocomplete="off">
+        <input type="password" id="login-senha" placeholder="Sua Senha" autocomplete="new-password">
+        <button type="button" id="btn-executar-login">Entrar</button>
+        <div class="links-modal">
+          <a id="ir-cadastro">Criar minha conta</a>
+          <a id="ir-redefinir">Esqueci minha senha</a>
+        </div>
+      </div>
+
+      <div id="form-cadastro" style="display:none;">
+        <h3>Criar Conta</h3>
+        <input type="text" id="cad-nome" placeholder="Nome completo" autocomplete="off">
+        <input type="text" id="cad-cpf" placeholder="CPF (000.000.000-00)" autocomplete="off">
+        <input type="email" id="cad-email" placeholder="E-mail" autocomplete="off">
+        <input type="password" id="cad-senha" placeholder="Crie uma senha (mín. 6 dígitos)" autocomplete="new-password">
+        <button type="button" id="btn-executar-cadastro">Finalizar Cadastro</button>
+        <div class="links-modal">
+          <a class="voltar-login">Já tenho conta</a>
+        </div>
+      </div>
+
+      <div id="form-redefinir" style="display:none;">
+        <h3>Redefinir Senha</h3>
+        <input type="email" id="red-email" placeholder="E-mail cadastrado" autocomplete="off">
+        <input type="text" id="red-cpf" placeholder="CPF cadastrado" autocomplete="off">
+        <input type="password" id="red-nova-senha" placeholder="Nova senha" autocomplete="new-password">
+        <button type="button" id="btn-executar-redefinir">Salvar Nova Senha</button>
+        <div class="links-modal">
+          <a class="voltar-login">Voltar para login</a>
+        </div>
+      </div>
+
+      <p id="msg-modal" class="msg-modal"></p>
+    </div>
+  </div>
+
+  <!-- MODAL DE RESUMO DO PEDIDO CONCLUÍDO -->
+  <div class="modal-fundo" id="modal-resumo-pedido">
+    <div class="modal-box" style="max-width: 440px;">
+      <span class="fechar-modal" id="fechar-resumo-pedido">&times;</span>
+      <div style="text-align: center; margin-bottom: 14px;">
+        <span style="display: inline-block; background: #e8f5e9; color: #2e6f40; font-weight: 700; padding: 6px 14px; border-radius: 20px; font-size: 13px;">
+          ✓ Compra Concluída
+        </span>
+        <h3 style="margin-top: 10px; margin-bottom: 4px;">Resumo do Pedido <span id="resumo-id"></span></h3>
+        <p style="font-size: 13px; color: #7a7067;">Obrigado pela preferência, <strong id="resumo-cliente"></strong>!</p>
+      </div>
+
+      <div style="background: #faf8f5; border: 1px solid #eae3da; border-radius: 8px; padding: 14px; margin-bottom: 16px;">
+        <ul id="resumo-lista-itens" style="list-style: none; font-size: 14px; color: #2c2520; display: flex; flex-direction: column; gap: 6px;"></ul>
+        <hr style="border: none; border-top: 1px solid #eae3da; margin: 12px 0;">
+        <div style="display: flex; justify-content: space-between; font-size: 16px; color: #3d2e24;">
+          <span>Total do Pedido:</span>
+          <strong>R$ <span id="resumo-valor-total">0.00</span></strong>
+        </div>
+      </div>
+
+      <button type="button" id="btn-ok-resumo" style="background: #2e6f40;">Continuar Comprando</button>
+    </div>
+  </div>
+
+  <!-- MODAL DE RASTREIO DO CLIENTE (MEUS PEDIDOS) -->
+  <div class="modal-fundo" id="modal-meus-pedidos">
+    <div class="modal-box" style="max-width: 520px;">
+      <span class="fechar-modal" id="fechar-meus-pedidos">&times;</span>
+      <h3>Meus Pedidos</h3>
+      <div id="lista-meus-pedidos" style="max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;">
+        Carregando...
+      </div>
+    </div>
+  </div>
+
+  <a 
+    id="link-whatsapp-flutuante" 
+    href="https://whatsapp.com." 
+    target="_blank" 
+    rel="noopener noreferrer" 
+    class="btn-whatsapp-float">
+    Fale Conosco
+  </a>
+
+  <footer>
+    <p>&copy; 2026 Matos Confecções • Cama, Mesa e Banho. Todos os direitos reservados.</p>
+    <p style="margin-top: 8px; font-size: 12px;">
+      <a href="admin.html" style="color: #cbbba8; text-decoration: none;">Acesso Administrativo</a>
+    </p>
+  </footer>
+
+  <script src="loja.js"></script>
+  <script src="conta.js"></script>
+</body>
+</html>
+
+

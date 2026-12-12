@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Cliente - Matos Confecções</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Matos Confecções</h1>
+    <nav>
+      <a href="index.html">Voltar para a Loja</a>
+    </nav>
+  </header>
+
+  <main style="max-width: 420px; margin: 40px auto; padding: 20px;">
+    <h2>Criar Conta de Cliente</h2>
+
+    <form id="form-cadastro-cliente">
+      <div style="margin-bottom: 12px;">
+        <label for="nome">Nome Completo:</label><br>
+        <input type="text" id="nome" name="nome" required style="width: 100%; padding: 8px;">
+      </div>
+
+      <div style="margin-bottom: 12px;">
+        <label for="cpf">CPF:</label><br>
+        <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" required style="width: 100%; padding: 8px;">
+      </div>
+
+      <div style="margin-bottom: 12px;">
+        <label for="email">E-mail:</label><br>
+        <input type="email" id="email" name="email" required style="width: 100%; padding: 8px;">
+      </div>
+
+      <div style="margin-bottom: 16px;">
+        <label for="senha">Senha:</label><br>
+        <input type="password" id="senha" name="senha" required style="width: 100%; padding: 8px;">
+      </div>
+
+      <button type="submit" style="width: 100%; padding: 10px; cursor: pointer;">
+        Cadastrar
+      </button>
+    </form>
+
+    <p id="mensagem-feedback" style="margin-top: 15px; font-weight: bold;"></p>
+  </main>
+
+  <script src="cadastro.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Admin - Matos Confecções</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-box { max-width: 900px; margin: 30px auto; padding: 20px; background: #fff; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .form-grid input, .form-grid select { padding: 10px; border: 1px solid #ccc; border-radius: 6px; width: 100%; }
+    .tabela-admin { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    .tabela-admin th, .tabela-admin td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; font-size: 14px; }
+    .thumb-admin { width: 50px; height: 50px; object-fit: cover; border-radius: 6px; background: #eee; }
+    .btn-acao { padding: 6px 10px; border: none; border-radius: 4px; color: #fff; cursor: pointer; font-size: 12px; }
+    .btn-editar { background: #2980b9; }
+    .btn-excluir { background: #e74c3c; }
+    .btn-salvar { background: #27ae60; color: #fff; padding: 12px 20px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Painel Administrativo - Matos Confecções</h1>
+    <p><a href="index.html" style="color: #fff; text-decoration: underline;">← Voltar para a Loja</a></p>
+  </header>
+
+  <!-- TELA DE LOGIN DO ADMIN -->
+  <div id="tela-login-admin" class="admin-box" style="max-width: 380px; text-align: center;">
+    <h2>Acesso Restrito</h2>
+    <p style="margin: 10px 0; font-size: 14px; color: #666;">Digite a senha de administrador:</p>
+    <input type="password" id="senha-admin" placeholder="Senha do Admin" style="width: 100%; padding: 10px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 6px;">
+    <button id="btn-login-admin" class="btn-salvar">Entrar no Painel</button>
+    <p id="erro-login-admin" style="color: red; margin-top: 10px; font-size: 13px;"></p>
+  </div>
+
+  <!-- PAINEL PRINCIPAL (LIBERADO APÓS LOGIN) -->
+  <main id="painel-principal" class="admin-box" style="display: none;">
+    <!-- CARDS DE INDICADORES E FATURAMENTO -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 24px;">
+      <div style="background: #f0f9f4; border: 1px solid #c3e6cb; padding: 16px; border-radius: 8px;">
+        <span style="font-size: 12px; color: #2e6f40; font-weight: 600; text-transform: uppercase;">Faturamento Válido</span>
+        <h3 id="kpi-faturamento" style="font-size: 22px; color: #1e4d2b; margin-top: 6px;">R$ 0,00</h3>
+      </div>
+
+      <div style="background: #f4f7fa; border: 1px solid #d1e0ee; padding: 16px; border-radius: 8px;">
+        <span style="font-size: 12px; color: #2980b9; font-weight: 600; text-transform: uppercase;">Pedidos Ativos</span>
+        <h3 id="kpi-pedidos" style="font-size: 22px; color: #1f618d; margin-top: 6px;">0</h3>
+      </div>
+
+      <div style="background: #faf6f0; border: 1px solid #e6d7c3; padding: 16px; border-radius: 8px;">
+        <span style="font-size: 12px; color: #8c6d53; font-weight: 600; text-transform: uppercase;">Ticket Médio</span>
+        <h3 id="kpi-ticket" style="font-size: 22px; color: #5c4532; margin-top: 6px;">R$ 0,00</h3>
+      </div>
+
+      <div style="background: #fdf2f2; border: 1px solid #f5c6cb; padding: 16px; border-radius: 8px;">
+        <span style="font-size: 12px; color: #c0392b; font-weight: 600; text-transform: uppercase;">Estoque Baixo (≤ 3)</span>
+        <h3 id="kpi-estoque-baixo" style="font-size: 22px; color: #922b21; margin-top: 6px;">0 itens</h3>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+      <h2 id="titulo-form-produto">Cadastrar Novo Produto</h2>
+      <button id="btn-sair-admin" class="btn-acao btn-excluir">Sair</button>
+    </div>
+
+    <form id="form-produto" enctype="multipart/form-data">
+      <input type="hidden" id="produto-id">
+      <input type="hidden" id="produto-imagem-atual">
+
+      <div class="form-grid">
+        <div>
+          <label>Nome do Produto:</label>
+          <input type="text" id="prod-nome" placeholder="Ex: Jogo de Lençol Casal" required>
+        </div>
+
+        <div>
+          <label>Categoria:</label>
+          <select id="prod-categoria" required>
+            <option value="Cama">Cama</option>
+            <option value="Mesa">Mesa</option>
+            <option value="Banho">Banho</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Preço (R$):</label>
+          <input type="number" step="0.01" id="prod-preco" placeholder="Ex: 99.90" required>
+        </div>
+
+        <div>
+          <label>Estoque (unidades):</label>
+          <input type="number" id="prod-estoque" value="10" required>
+        </div>
+
+        <div style="grid-column: span 2;">
+          <label>Foto do Produto (envia direto para o servidor):</label>
+          <input type="file" id="prod-foto" accept="image/*">
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px;">
+        <button type="submit" class="btn-salvar" id="btn-submit-produto">Salvar Produto</button>
+        <button type="button" id="btn-cancelar-edicao" class="btn-acao" style="background: #7f8c8d; display: none; padding: 0 20px;">Cancelar</button>
+      </div>
+    </form>
+
+    <hr style="margin: 30px 0;">
+
+    <h2>Produtos Cadastrados</h2>
+    <table class="tabela-admin">
+      <thead>
+        <tr>
+          <th>Foto</th>
+          <th>Nome</th>
+          <th>Categoria</th>
+          <th>Preço</th>
+          <th>Estoque</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="tabela-produtos-admin"></tbody>
+    </table>
+
+    <hr style="margin: 30px 0;">
+
+    <h2>Pedidos Recebidos</h2>
+    <table class="tabela-admin">
+      <thead>
+        <tr>
+          <th>#ID</th>
+          <th>Cliente</th>
+          <th>Itens</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Data</th>
+        </tr>
+      </thead>
+      <tbody id="tabela-pedidos-admin"></tbody>
+    </table>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
+
+

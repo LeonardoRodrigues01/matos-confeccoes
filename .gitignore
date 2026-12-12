@@ -1,0 +1,11 @@
+node_modules/
+backend/node_modules/
+.env
+backend/.env
+backend/uploads/*
+!backend/uploads/.gitkeep
+.vscode/
+.DS_Store
+
+
+
